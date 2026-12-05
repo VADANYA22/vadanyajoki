@@ -1,4 +1,4 @@
-var WA="6283854778751"; // nomor WhatsApp toko
+var WA="6282118834941"; // nomor WhatsApp toko
 var QRIS="00020101021126610014COM.GO-JEK.WWW01189360091434599953400210G4599953400303UMI51440014ID.CO.QRIS.WWW0215ID10264739670930303UMI5204803153033605802ID5925Haikal, Homo sapiens, Ahl6013JAKARTA TIMUR61051362062070703A016304AC7D"; // QRIS statis toko
 function crc16(s){var c=65535,i,j;for(i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(j=0;j<8;j++)c=(c&32768)?((c<<1)^4129)&65535:(c<<1)&65535}return("0000"+c.toString(16).toUpperCase()).slice(-4)}
 function qrisDyn(a){var m=String(Math.round(a)),p=QRIS.slice(0,-8).replace("010211","010212"),k=p.indexOf("5802ID");p=p.slice(0,k)+"54"+("0"+m.length).slice(-2)+m+p.slice(k)+"6304";return p+crc16(p)}
