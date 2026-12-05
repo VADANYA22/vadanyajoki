@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vada Store – Joki & Top Up Mobile Legends</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="logo">VADA <i>STORE</i></div><input class="search" id="q" type="search" placeholder="Cari game atau voucher" aria-label="Cari game atau voucher"></div>
+  <nav role="tablist"><button class="nt" role="tab" data-t="top" aria-selected="true">Topup</button><button class="nt" role="tab" data-t="cek" aria-selected="false">Cek Transaksi</button><div class="dd"><button class="nt" id="ddb" data-dd="1" aria-haspopup="true" aria-expanded="false" aria-controls="menu">Kalkulator ▾</button>
+<div class="menu" id="menu" hidden>
+<button class="mi" data-t="kal"><span class="ic">Rp</span><span><b>Harga Joki</b><small>Hitung biaya joki ranked per bintang.</small></span></button>
+<button class="mi" data-t="wr"><span class="ic">%</span><span><b>Win Rate</b><small>Hitung jumlah kemenangan beruntun untuk mencapai target win rate.</small></span></button>
+<button class="mi" data-t="mw"><span class="ic">◎</span><span><b>Magic Wheel</b><small>Hitung kebutuhan diamond untuk mendapatkan skin Legend.</small></span></button>
+<button class="mi" data-t="zd"><span class="ic">★</span><span><b>Zodiac</b><small>Hitung kebutuhan diamond untuk mengisi Star Power skin Zodiac.</small></span></button>
+</div></div></nav>
+</div></header>
+
+<div class="wrap">
+<section id="top">
+  <div class="ban"><div class="trk" id="trk"></div><button class="arr l" data-s="-1" aria-label="Slide sebelumnya">‹</button><button class="arr r" data-s="1" aria-label="Slide berikutnya">›</button></div>
+  <h3 class="st">Populer sekarang</h3><p class="sub">Produk yang paling banyak dipesan minggu ini.</p>
+  <div class="grid" id="pop"></div>
+  <h3 class="st">Semua produk</h3><p class="sub">Top up, voucher, pulsa, dan joki rank.</p>
+  <div class="grid" id="all"></div>
+</section>
+
+<section id="cek" hidden>
+  <div class="panel"><h2>Cek Transaksi</h2><p class="sub">Masukkan nomor pesanan yang kamu terima. Contoh pesanan selesai: JK-100001</p>
+    <label class="lb" for="no">Nomor pesanan</label><div class="fl"><input type="text" id="no" placeholder="JK-123456" autocomplete="off"><button class="go" id="chk" style="width:auto;margin:0;padding:0 22px">Cek</button></div>
+    <div id="cres"></div></div>
+</section>
+
+<section id="kal" hidden>
+  <div class="panel" id="kp"><h2>Joki Ranked Mobile Legends</h2><p class="sub">Harga per bintang. Isi jumlah bintang di tiap tier yang kamu mau.</p>
+    <div id="tiers"></div>
+    <label class="lb" for="nick">Nickname atau ID in-game</label><input type="text" id="nick" placeholder="Contoh: RezGaming (1234)" autocomplete="off">
+    <div class="sum"><div><small>Total bintang</small><span id="stars">0</span></div><div><small>Total harga</small><span id="tot">Rp0</span></div></div>
+    <button class="go" id="gok" disabled>Pesan joki</button>
+    <p class="hint">Jangan kirim password di sini. Data login diberikan lewat chat setelah pembayaran.</p></div>
+</section>
+
+<section id="wr" hidden><div class="panel"><h2>Kalkulator Win Rate</h2><p class="sub">Hitung jumlah kemenangan beruntun untuk mencapai target win rate.</p>
+<div class="two"><div><label class="lb" for="wt">Total match</label><input type="number" id="wt" inputmode="numeric" min="1" placeholder="Contoh: 500"></div><div><label class="lb" for="wc">Win rate sekarang (%)</label><input type="number" id="wc" inputmode="decimal" min="0" max="100" step="0.01" placeholder="Contoh: 52.5"></div></div>
+<label class="lb" for="wg">Target win rate (%)</label><input type="number" id="wg" inputmode="decimal" min="0" max="99.99" step="0.01" placeholder="Contoh: 60">
+<div class="res" id="wres" aria-live="polite"></div></div></section>
+
+<section id="mw" hidden><div class="panel"><h2>Kalkulator Magic Wheel</h2><p class="sub">Perkiraan diamond untuk mengumpulkan 200 Magic Core (tukar skin Legend).</p>
+<label class="lb" for="mc">Magic Core saat ini (0 sampai 199)</label><input type="number" id="mc" inputmode="numeric" min="0" max="199" placeholder="0">
+<label class="chk" style="margin-top:10px"><input type="checkbox" id="md"> Sedang ada diskon Magic Wheel 20%</label>
+<div class="res" id="mres" aria-live="polite"></div></div></section>
+
+<section id="zd" hidden><div class="panel"><h2>Kalkulator Zodiac</h2><p class="sub">Perkiraan diamond untuk mengisi Star Power sampai 100.</p>
+<label class="lb" for="zs">Star Power saat ini (0 sampai 99)</label><input type="number" id="zs" inputmode="numeric" min="0" max="99" placeholder="0">
+<div class="res" id="zres" aria-live="polite"></div></div></section>
+</div>
+<footer>© 2026 Vada Store · Instagram @vada_storemlbb · WhatsApp 0838-5477-8751</footer>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ttl"><div class="sheet" id="sheet"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
