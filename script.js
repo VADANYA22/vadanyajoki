@@ -253,7 +253,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-// --- FUNGSI UNDUH YANG SUDAH DIPERBAIKI ---
+// --- FUNGSI UNDUH MULTI-PLATFORM (HP & PC) ---
 function downloadQR() {
   var qrContainer = document.getElementById('qris-capture');
   if (!qrContainer) return;
@@ -263,28 +263,63 @@ function downloadQR() {
   btn.textContent = 'Memproses...';
   btn.disabled = true;
 
-  // Beri jeda 200ms agar render gambar QR base64 selesai sempurna
   setTimeout(function() {
     html2canvas(qrContainer, { 
       backgroundColor: null, 
       scale: 2, 
       useCORS: true,
-      allowTaint: true // Mengizinkan render gambar lokal
+      allowTaint: true 
     }).then(function (canvas) {
-      var link = document.createElement('a');
-      link.download = 'QRIS_Vadanya.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      var dataURL = canvas.toDataURL('image/png');
+      
+      // Deteksi Device
+      var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+      if (isMobile) {
+        // METODE HP: Buka gambar di tab baru untuk disimpan manual / screenshot
+        var newTab = window.open();
+        if (newTab) {
+          newTab.document.write(`
+            <html>
+              <head>
+                <title>Simpan QRIS</title>
+                <meta name="viewport" content="width=device-width, initial-scale=1">
+                <style>
+                  body { margin: 0; background: #222; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; font-family: sans-serif; color: white; }
+                  img { max-width: 95%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); margin-bottom: 20px; }
+                  p { font-size: 14px; text-align: center; padding: 0 20px; }
+                </style>
+              </head>
+              <body>
+                <img src="${dataURL}">
+                <p>Tekan dan tahan gambar di atas, lalu pilih <b>"Simpan Gambar"</b> atau lakukan Screenshot.</p>
+              </body>
+            </html>
+          `);
+          newTab.document.close();
+        } else {
+          alert("Pop-up diblokir. Silakan screenshot manual layar Anda.");
+        }
+      } else {
+        // METODE PC: Unduh otomatis
+        var link = document.createElement('a');
+        link.download = 'QRIS_Vadanya.png';
+        link.href = dataURL;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+      
       btn.textContent = originalText;
       btn.disabled = false;
+
     }).catch(function (err) {
       console.error("Gagal html2canvas:", err);
-      // Fallback: Buka gambar di tab baru jika html2canvas gagal
       var img = qrContainer.querySelector('.qris-code-overlay img');
       if(img) {
         var win = window.open();
         win.document.write('<img src="'+img.src+'" style="width:100%;max-width:300px;">');
-        win.document.title = "Simpan Gambar QRIS (Klik Kanan > Save Image)";
+        win.document.title = "Simpan Gambar QRIS";
       } else {
         alert("Gagal mengunduh. Silakan screenshot manual.");
       }
